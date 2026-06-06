@@ -1,22 +1,27 @@
 import datetime
 import time
 
+# Lista que armazena todos os pedidos registrados durante a execução.
 pedidos = []
 
+# Códigos ANSI utilizados para colorir a saída do terminal.
 azul_claro = "\033[38;5;45m"
 amarelo = "\033[38;5;178m"
 red = "\033[38;5;196m"
 reset = "\033[0m"
 
 
+# Limpa completamente a tela do terminal, tipo um clear do linux.
 def limpar_tela():
     print("\033[2J\033[H", end="")
 
 
+# Restaura a cor padrão do terminal.
 def resetar_cor():
     print(f"{reset}", end="")
 
 
+# Exibe o menu principal do sistema.
 def mostrar_menu():
     print()
     print(" ┌───────────────────────────────────────┐")
@@ -31,6 +36,7 @@ def mostrar_menu():
     print()
 
 
+# Solicita uma opção do menu e garante que o valor seja válido.
 def obter_escolha():
     while True:
         escolha = input(f"  Escolha : {azul_claro}")
@@ -50,6 +56,7 @@ def obter_escolha():
             apagar_linha_acima(3)
 
 
+# Imprime linhas para separar seções da interface.
 def printar_linha_pontilhada(tipo):
     if tipo == "topo":
         print("  ⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥")
@@ -63,6 +70,7 @@ def printar_linha_pontilhada(tipo):
         print("  ⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥⏥")
 
 
+# Remove uma quantidade específica de linhas já exibidas no terminal.
 def apagar_linha_acima(quant_linhas):
     for x in range(quant_linhas):
         print("\033[1A", end="")
@@ -70,6 +78,7 @@ def apagar_linha_acima(quant_linhas):
         print("\r", end="")
 
 
+# Solicita o método de pagamento até que um valor válido seja informado.
 def obter_metodo_pagamento():
     while True:
         metodo = input(f"  Metodo de pagamento [pix/debito/credito/dinheiro] : {azul_claro}")
@@ -92,6 +101,7 @@ def obter_metodo_pagamento():
         apagar_linha_acima(2)
 
 
+# Solicita o valor do pedido até que um valor válido seja informado.
 def obter_valor_pedido():
     while True:
         valor_pedido = input(f"  Valor do pedido : R$ {azul_claro}")
@@ -107,6 +117,7 @@ def obter_valor_pedido():
             apagar_linha_acima(3)
 
 
+# Solicita o valor do pedido até que um valor válido seja informado.
 def obter_valor_pago():
     while True:
         valor_pago = input(f"  Valor pago : R$ {azul_claro}")
@@ -122,6 +133,7 @@ def obter_valor_pago():
             apagar_linha_acima(3)
 
 
+# Registra um pedido na lista de pedidos.
 def registrar_pedido():
     print(f"  {amarelo}Registro de Pedido ↴{reset}")
     print("")
@@ -138,6 +150,7 @@ def registrar_pedido():
     })
 
 
+# Calcula o troco
 def calcular_troco():
     print(f"  {amarelo}Calculo do Troco ↴{reset}")
     print("")
@@ -149,6 +162,7 @@ def calcular_troco():
     resetar_cor()
 
 
+# Registra um pedido e calcula o troco na mesma operação.
 def registrar_pedido_e_calcular_troco():
     print(f"  {amarelo}Registro do Pedido e Calculo do Troco ↴{reset}")
     print("")
@@ -170,6 +184,7 @@ def registrar_pedido_e_calcular_troco():
     })
 
 
+# Exibe todos os pedidos registrados.
 def mostrar_pedidos():
     print(f"  {amarelo}Pedidos ↴{reset}")
     print("")
@@ -182,6 +197,8 @@ def mostrar_pedidos():
         print()
 
 
+# Realiza o fechamento de caixa organizando os valores
+# por método de pagamento e calculando o total geral.
 def fechar_caixa():
     print(f"  {amarelo}Fechamento de Caixa ↴{reset}")
     print("")
@@ -215,6 +232,7 @@ def fechar_caixa():
     print("  Total: R$", total)
 
 
+# Loop principal da aplicação.
 def main():
     escolha = 1
     limpar_tela()
@@ -251,4 +269,5 @@ def main():
             printar_linha_pontilhada("base")
 
 
+# Roda a aplicação
 main()
